@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """데모 데이터 시드 (발표·시연용).
 
-- 카메라 1대(모의 RTSP + 수동 업로드 겸용)와 구역 2개를 등록한다.
-- 합성 샘플 이미지를 최근 7일간의 점검 이력으로 적재한다 (통계 화면 확인용).
-- 일부 위반에 조치 완료 플래그와 메모를 남긴다.
+- 기본 모드: RTSP 데모 카메라·구역 2개와 최근 7일간의 점검 이력을 등록한다.
+- 빠른 테스트 모드: RTSP 없이 업로드 카메라·구역 2개·참조 이미지까지만 준비한다.
 
 사용:
-    python scripts/seed_demo.py            # 이미 있으면 건너뜀
-    python scripts/seed_demo.py --reset    # 기존 데모 카메라를 지우고 다시 만든다
+    python scripts/seed_demo.py                # 전체 데모 (RTSP/YOLO 필요)
+    python scripts/seed_demo.py --quick         # 빠른 업로드 테스트 (RTSP 불필요)
+    python scripts/seed_demo.py --quick --reset # 빠른 테스트 카메라 재생성
 """
 
 from __future__ import annotations
@@ -36,6 +36,7 @@ from edge.pipeline import EdgePipeline  # noqa: E402
 from edge.preprocess import PreprocessOptions  # noqa: E402
 
 CAMERA_NAME = "작업장_01_데모"
+QUICK_CAMERA_NAME = "작업장_01_빠른테스트"
 RTSP_URL = "rtsp://127.0.0.1:8555/cam1"
 POLL_INTERVAL_SEC = 10
 HISTORY_DAYS = 7
@@ -47,9 +48,11 @@ SAMPLES_DIR = ROOT / "data" / "samples"
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="데모 데이터 시드")
-    parser.add_argument("--reset", action="store_true", help="기존 데모 카메라를 삭제하고 다시 만든다")
+    parser.add_argument("--reset", action="store_true", help="같은 이름의 카메라가 있으면 삭제 후 다시 만든다")
+    parser.add_argument("--quick", action="store_true", help="RTSP/이력 생성 없이 업로드 카메라·구역·참조 이미지까지만 준비")
     parser.add_argument("--seed", type=int, default=7)
     args = parser.parse_args()
+    camera_name = QUICK_CAMERA_NAME if args.quick else CAMERA_NAME
 
     settings = Settings.from_env()
     settings.storage_dir.mkdir(parents=True, exist_ok=True)
@@ -59,19 +62,22 @@ def main() -> int:
     rng = random.Random(args.seed)
 
     with session_factory() as db:
-        existing = db.scalar(select(Camera).where(Camera.name == CAMERA_NAME))
+        existing = db.scalar(select(Camera).where(Camera.name == camera_name))
         if existing is not None:
             if not args.reset:
-                print(f"이미 등록되어 있습니다: {CAMERA_NAME} (id={existing.id}). --reset 으로 다시 만들 수 있습니다.")
+                print(f"이미 등록되어 있습니다: {camera_name} (id={existing.id}). --reset 으로 다시 만들 수 있습니다.")
                 return 0
+            old_reference = settings.storage_dir / "references" / f"camera_{existing.id}.jpg"
             db.delete(existing)
             db.commit()
+            if old_reference.is_file():
+                old_reference.unlink()
             print(f"기존 데모 카메라 삭제: id={existing.id}")
 
         camera = Camera(
-            name=CAMERA_NAME,
-            source_type=SourceType.RTSP.value,
-            rtsp_url=RTSP_URL,
+            name=camera_name,
+            source_type=SourceType.UPLOAD.value if args.quick else SourceType.RTSP.value,
+            rtsp_url=None if args.quick else RTSP_URL,
             poll_interval_sec=POLL_INTERVAL_SEC,
             status=CameraStatus.ACTIVE.value,
             created_at=datetime.now(),
@@ -98,6 +104,10 @@ def main() -> int:
         reference = settings.storage_dir / "references" / f"camera_{camera.id}.jpg"
         reference.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(BACKGROUND, reference)
+
+        if args.quick:
+            print(f"빠른 테스트 준비 완료: 카메라 id={camera.id}, 구역 2개, 참조 이미지 저장. RTSP 없이 대시보드에서 샘플 이미지를 업로드하세요.")
+            return 0
 
         pipeline = EdgePipeline(
             YoloDetector(settings.model_path, conf_floor=settings.detector_conf_floor),

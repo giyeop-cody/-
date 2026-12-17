@@ -147,7 +147,26 @@ python scripts/make_mock_video.py           # 모의 RTSP용 40초 루프 영상
 python scripts/seed_demo.py                 # 카메라·구역·최근 7일 이력 시드
 ```
 
-### 4.4 실행
+### 4.4 빠른 테스트 (RTSP 없이)
+
+저장소에 포함된 합성 샘플 이미지를 사용해 업로드 점검만 시험합니다. MediaMTX·FFmpeg는 필요 없습니다.
+
+```bash
+# 업로드 카메라 + 구역 2개 + 기준 이미지를 준비 (RTSP 연결·이력 시드 없이 바로 끝남)
+python scripts/seed_demo.py --quick
+
+# 서버 실행
+python -m backend.main
+```
+
+브라우저에서 `http://localhost:8000` → **점검 실행** 탭에서 `작업장_01_빠른테스트`를 선택하고,
+`sample_05_mixed.jpg`를 골라 **샘플로 실행**을 누르면 됩니다. 기대 결과는 `VIOLATION` 3건입니다.
+이 카메라는 `UPLOAD` 타입이라 스케줄러가 RTSP 연결을 시도하지 않습니다.
+다시 초기화하려면 `python scripts/seed_demo.py --quick --reset`을 실행하세요.
+
+> 빠른 모드는 구역 설정·업로드 테스트용입니다. 7일 이력과 통계 데모가 필요하면 아래 전체 시드 `python scripts/seed_demo.py`를 사용하세요.
+
+### 4.5 전체 실행
 
 ```bash
 python -m backend.main        # http://localhost:8000 (대시보드 + API), Swagger: /docs
