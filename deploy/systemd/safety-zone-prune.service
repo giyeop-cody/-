@@ -1,0 +1,10 @@
+[Unit]
+Description=Prune expired inspection images (safety-zone-inspector)
+
+[Service]
+Type=oneshot
+User=safetyzone
+Group=safetyzone
+WorkingDirectory=/opt/safety-zone-inspector
+EnvironmentFile=/opt/safety-zone-inspector/.env
+ExecStart=/opt/safety-zone-inspector/.venv/bin/python scripts/prune_storage.py

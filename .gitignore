@@ -6,6 +6,8 @@ __pycache__/
 
 # 런타임 산출물
 storage/
+release/
+backups/
 edge_queue.db
 *.sqlite3
 

@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily backup of safety-zone-inspector database
+
+[Timer]
+OnCalendar=*-*-* 04:00:00
+RandomizedDelaySec=5m
+Persistent=true
+
+[Install]
+WantedBy=timers.target

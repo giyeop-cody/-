@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily pruning of expired inspection images
+
+[Timer]
+OnCalendar=*-*-* 03:30:00
+RandomizedDelaySec=5m
+Persistent=true
+
+[Install]
+WantedBy=timers.target

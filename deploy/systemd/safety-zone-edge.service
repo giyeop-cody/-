@@ -1,0 +1,29 @@
+[Unit]
+Description=Safety Zone Inspector Edge Worker (sidecar mode)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=safetyzone
+Group=safetyzone
+WorkingDirectory=/opt/safety-zone-inspector
+EnvironmentFile=/opt/safety-zone-inspector/.env
+Environment=XDG_CONFIG_HOME=/opt/safety-zone-inspector/storage/.config
+Environment=XDG_CACHE_HOME=/opt/safety-zone-inspector/storage/.cache
+ExecStart=/opt/safety-zone-inspector/.venv/bin/python -m edge.rtsp_worker --api-url ${API_URL}
+Restart=always
+RestartSec=5
+TimeoutStopSec=30
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=safety-zone-edge
+
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=/opt/safety-zone-inspector/storage
+
+[Install]
+WantedBy=multi-user.target

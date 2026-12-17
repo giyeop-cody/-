@@ -1,0 +1,31 @@
+[Unit]
+Description=Safety Zone Inspector API + Dashboard (integrated mode)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=safetyzone
+Group=safetyzone
+WorkingDirectory=/opt/safety-zone-inspector
+EnvironmentFile=/opt/safety-zone-inspector/.env
+# Ultralytics 등의 캐시·설정도 쓰기 가능한 저장소 아래로 보낸다
+Environment=XDG_CONFIG_HOME=/opt/safety-zone-inspector/storage/.config
+Environment=XDG_CACHE_HOME=/opt/safety-zone-inspector/storage/.cache
+ExecStart=/opt/safety-zone-inspector/.venv/bin/python -m backend.main
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=safety-zone-api
+
+# 저장소 디렉터리 외에는 쓰기 금지
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=/opt/safety-zone-inspector/storage
+
+[Install]
+WantedBy=multi-user.target

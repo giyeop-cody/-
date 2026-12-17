@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { api } from '../api.js';
 import { formatDateTime, TRIGGER_LABEL } from '../constants.js';
 import { StatusBadge, ViolationBadge } from './StatusBadge.jsx';
@@ -63,8 +63,13 @@ function ViolationRow({ violation, onUpdated }) {
 
 export default function InspectionDetail({ inspection, onViolationUpdated }) {
   const [kind, setKind] = useState('result');
+  const [imageFailed, setImageFailed] = useState(false);
   const showRaw = kind === 'raw' && inspection.raw_image_url;
   const imageUrl = showRaw ? inspection.raw_image_url : api.imageUrl(inspection.id, 'result');
+
+  useEffect(() => {
+    setImageFailed(false);
+  }, [imageUrl]);
   const strictCount = inspection.violations.filter((item) => item.violation_type !== 'BOUNDARY').length;
   const boundaryCount = inspection.violations.length - strictCount;
 
@@ -119,7 +124,11 @@ export default function InspectionDetail({ inspection, onViolationUpdated }) {
           원본
         </button>
       </div>
-      <img className="result-image" src={imageUrl} alt="점검 결과 이미지" />
+      {imageFailed ? (
+        <div className="empty">보관 기간이 지나 이미지가 삭제되었거나 불러올 수 없습니다.</div>
+      ) : (
+        <img className="result-image" src={imageUrl} alt="점검 결과 이미지" onError={() => setImageFailed(true)} />
+      )}
 
       <h3>위반 · 경계 ({inspection.violations.length})</h3>
       {inspection.violations.length === 0 ? (

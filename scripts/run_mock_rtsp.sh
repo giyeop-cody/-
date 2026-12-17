@@ -4,6 +4,7 @@
 #   ./scripts/run_mock_rtsp.sh [영상파일]
 #
 # 기본 영상: data/samples/mock_factory.mp4 (python scripts/make_mock_video.py 로 생성)
+# MediaMTX나 FFmpeg가 예기치 않게 종료되면 자동으로 다시 띄운다 (개발 시뮬레이션용 자기 회복).
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -19,16 +20,34 @@ if [[ ! -f "$VIDEO" ]]; then
 fi
 
 MEDIAMTX_PID=""
+FFMPEG_PID=""
+
 cleanup() {
-  if [[ -n "$MEDIAMTX_PID" ]]; then
-    kill "$MEDIAMTX_PID" 2>/dev/null || true
-  fi
+  for pid in "$FFMPEG_PID" "$MEDIAMTX_PID"; do
+    if [[ -n "$pid" ]]; then
+      kill "$pid" 2>/dev/null || true
+    fi
+  done
+  wait 2>/dev/null || true
 }
 trap cleanup EXIT INT TERM
 
-"$ROOT/tools/mediamtx" "$ROOT/scripts/mediamtx.yml" &
-MEDIAMTX_PID=$!
-sleep 2
+while true; do
+  echo "[$(date '+%F %T')] MediaMTX 시작"
+  "$ROOT/tools/mediamtx" "$ROOT/scripts/mediamtx.yml" &
+  MEDIAMTX_PID=$!
+  sleep 2
 
-echo "송출 시작: $URL  (Ctrl+C 로 종료)"
-ffmpeg -loglevel warning -re -stream_loop -1 -i "$VIDEO" -c copy -f rtsp "$URL"
+  echo "[$(date '+%F %T')] 송출 시작: $URL"
+  ffmpeg -loglevel warning -re -stream_loop -1 -i "$VIDEO" -c copy -f rtsp "$URL" &
+  FFMPEG_PID=$!
+
+  # 둘 중 하나라도 먼저 끝나면 나머지를 정리하고 다시 시작한다
+  wait -n "$MEDIAMTX_PID" "$FFMPEG_PID" || true
+  echo "[$(date '+%F %T')] 스트림 프로세스가 종료됨 — 2초 후 재시작"
+  kill "$FFMPEG_PID" "$MEDIAMTX_PID" 2>/dev/null || true
+  wait "$FFMPEG_PID" "$MEDIAMTX_PID" 2>/dev/null || true
+  MEDIAMTX_PID=""
+  FFMPEG_PID=""
+  sleep 2
+done

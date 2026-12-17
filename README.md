@@ -95,8 +95,10 @@ safety-zone-inspector/
 │   ├── services/inspection_service.py
 │   └── api/                  # cameras, zones, inspections, violations, stats, samples
 ├── frontend/                 # React + Vite 대시보드
-├── tests/                    # pytest (판정 엔진 TDD + API 통합 + 엣지 모듈)
-├── scripts/                  # 자산 전처리, 합성 데이터, 모의 RTSP, 시드, 평가
+├── tests/                    # pytest (판정 엔진 TDD + API 통합 + 엣지 모듈 + 운영 스크립트)
+├── scripts/                  # 자산 전처리, 합성 데이터, 모의 RTSP, 시드, 평가, 운영(백업·보관·상태 점검·릴리스)
+├── deploy/                   # systemd 유닛, Docker 초안
+├── docs/                     # 배포 계획서, 스크린샷
 ├── data/                     # 데이터셋 (raw / synthetic / eval_real) 및 데모 자산
 ├── assets/fonts/             # 오버레이 한글 폰트 (Noto Sans KR)
 ├── models/                   # YOLO 가중치 (Git 제외)
@@ -290,3 +292,14 @@ CI(`.github/workflows/ci.yml`)는 pytest 전체 통과와 프론트엔드 빌드
 - **MediaMTX**: MIT. **FFmpeg**: LGPL/GPL (빌드 옵션에 따라 다름).
 - **Noto Sans KR** (`assets/fonts/`): SIL Open Font License 1.1.
 - 데모 배경·객체 이미지: AI 생성 이미지 (실제 시설·제품이 아님).
+
+---
+
+## 12. 배포
+
+현장 설치·운영 절차는 [docs/DEPLOYMENT_PLAN.md](docs/DEPLOYMENT_PLAN.md)에 정리했습니다.
+
+- 릴리스 번들: `PYTHON=.venv/bin/python scripts/build_release.sh 0.1.0`
+- 서비스 등록: `deploy/systemd/` (API, 엣지 워커, 보관 정리·백업 타이머)
+- 운영 스크립트: `scripts/healthcheck.py`, `scripts/backup_storage.py`, `scripts/prune_storage.py`
+- Docker 초안: `deploy/Dockerfile`, `deploy/docker-compose.yml` (빌드 미검증)

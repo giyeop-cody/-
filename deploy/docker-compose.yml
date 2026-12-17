@@ -1,0 +1,46 @@
+# safety-zone-inspector 실행 구성 (초안 — 빌드 검증 필요)
+#
+# 통합 모드 (백엔드 + 대시보드 + 스케줄러):
+#   docker compose -f deploy/docker-compose.yml up -d
+#
+# 엣지 워커를 별도 컨테이너로 실행 (사이드카 모드 시연용):
+#   docker compose -f deploy/docker-compose.yml --profile edge up -d
+#
+# 현장의 NVR에 접근하려면 엣지 컨테이너에 host 네트워크가 필요할 수 있다.
+# 실제 사이드카 배포는 deploy/systemd/*.service 를 권장한다.
+
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: safety-zone-inspector:0.1.0
+    container_name: safety-zone-api
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: sqlite:////data/safety_zone.db
+      STORAGE_DIR: /data
+      ENABLE_SCHEDULER: "1"
+    volumes:
+      - safety-data:/data
+      - ../models:/app/models:ro
+
+  edge:
+    image: safety-zone-inspector:0.1.0
+    profiles: ["edge"]
+    container_name: safety-zone-edge
+    restart: unless-stopped
+    command: ["python", "-m", "edge.rtsp_worker", "--api-url", "http://api:8000"]
+    environment:
+      YOLO_MODEL: /app/models/yolov8n.pt
+      EDGE_BUFFER_PATH: /data/edge_queue.db
+    volumes:
+      - safety-data:/data
+      - ../models:/app/models:ro
+    depends_on:
+      - api
+
+volumes:
+  safety-data:
