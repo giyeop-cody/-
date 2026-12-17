@@ -1,0 +1,16 @@
+{
+  "zones": [
+    {
+      "name": "원자재 적재구역",
+      "zone_type": "KEEP_IN",
+      "polygon": [[0.360, 0.329], [0.597, 0.336], [0.608, 0.638], [0.177, 0.593]],
+      "target_classes": ["box", "bottle"]
+    },
+    {
+      "name": "소화전 전면 금지구역",
+      "zone_type": "KEEP_OUT",
+      "polygon": [[0.702, 0.589], [0.788, 0.599], [0.903, 0.947], [0.758, 0.976]],
+      "target_classes": ["box", "bottle"]
+    }
+  ]
+}

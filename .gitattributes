@@ -1,0 +1,13 @@
+# 팀 데이터셋(실촬영·합성·평가)은 Git LFS로 관리한다 (기획서 4.2).
+# git-lfs 설치 후 `git lfs install` 해야 필터가 동작한다. 현재 저장소에는 해당 파일이 없다.
+data/raw/**/*.{jpg,jpeg,png,mp4} filter=lfs diff=lfs merge=lfs -text
+data/synthetic/**/*.{jpg,jpeg,png} filter=lfs diff=lfs merge=lfs -text
+data/eval_real/**/*.{jpg,jpeg,png} filter=lfs diff=lfs merge=lfs -text
+
+# 소스 코드는 줄바꿈을 항상 LF로 유지
+*.py text eol=lf
+*.js text eol=lf
+*.jsx text eol=lf
+*.sh text eol=lf
+*.yml text eol=lf
+*.json text eol=lf

@@ -1,0 +1,19 @@
+# 모의 RTSP 서버(MediaMTX) 최소 설정 — 개발 시뮬레이션용
+# 로컬에서만 RTSP(8554)를 열고 나머지 프로토콜·관리 API는 끈다.
+logLevel: info
+rtspAddress: 127.0.0.1:8554
+rtpAddress: 127.0.0.1:8000
+rtcpAddress: 127.0.0.1:8001
+
+rtmp: false
+hls: false
+webrtc: false
+srt: false
+moq: false
+api: false
+playback: false
+metrics: false
+pprof: false
+
+paths:
+  all_others:

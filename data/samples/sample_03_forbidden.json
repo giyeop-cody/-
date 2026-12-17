@@ -1,0 +1,84 @@
+{
+  "image": "sample_03_forbidden.jpg",
+  "size": [
+    1280,
+    720
+  ],
+  "zones": [
+    {
+      "name": "원자재 적재구역",
+      "zone_type": "KEEP_IN",
+      "polygon": [
+        [
+          460.79999999999995,
+          236.88000000000002
+        ],
+        [
+          764.16,
+          241.92000000000002
+        ],
+        [
+          778.24,
+          459.36
+        ],
+        [
+          226.56,
+          426.96
+        ]
+      ]
+    },
+    {
+      "name": "소화전 전면 금지구역",
+      "zone_type": "KEEP_OUT",
+      "polygon": [
+        [
+          898.56,
+          424.08
+        ],
+        [
+          1008.6400000000001,
+          431.28
+        ],
+        [
+          1155.8400000000001,
+          681.8399999999999
+        ],
+        [
+          970.24,
+          702.72
+        ]
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "class": "bottle",
+      "bbox": [
+        1012.0,
+        480.0,
+        1067.0,
+        640.0
+      ],
+      "foot_point": [
+        1039.5,
+        640.0
+      ],
+      "zones": [
+        {
+          "zone": "원자재 적재구역",
+          "zone_type": "KEEP_IN",
+          "inside": false,
+          "distance_px": 317.6,
+          "expected_status": "VIOLATION"
+        },
+        {
+          "zone": "소화전 전면 금지구역",
+          "zone_type": "KEEP_OUT",
+          "inside": true,
+          "distance_px": 54.6,
+          "expected_status": "VIOLATION"
+        }
+      ]
+    }
+  ]
+}

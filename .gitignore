@@ -1,0 +1,33 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# 런타임 산출물
+storage/
+edge_queue.db
+*.sqlite3
+
+# 모델 가중치 / 외부 바이너리
+models/*.pt
+tools/
+
+# 데이터셋 (Git LFS 대상, .gitkeep만 추적)
+data/raw/*
+data/synthetic/*
+data/eval_real/*
+!data/**/.gitkeep
+
+# 프론트엔드
+frontend/node_modules/
+frontend/dist/
+
+# 에디터 / OS
+.DS_Store
+.vscode/
+.idea/
+
+# MediaMTX 자동 생성 인증서 (MoQ 사용 시)
+auto.crt
+auto.key
