@@ -156,7 +156,7 @@ python -m backend.main        # http://localhost:8000 (대시보드 + API), Swag
 다른 터미널에서 모의 RTSP를 송출하면 10초 주기로 자동 점검이 쌓입니다.
 
 ```bash
-./scripts/run_mock_rtsp.sh    # rtsp://127.0.0.1:8554/cam1
+./scripts/run_mock_rtsp.sh    # RTSP: rtsp://127.0.0.1:8555/cam1 · 브라우저 미리보기(HLS): http://localhost:8554/
 ```
 
 카메라를 직접 등록하려면 “카메라” 탭에서 이름·소스 종류·주소를 입력하고,

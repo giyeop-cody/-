@@ -187,7 +187,7 @@ export default function CamerasPage() {
               onChange={(event) => setForm({ ...form, rtsp_url: event.target.value })}
             />
             <span className="hint">
-              개발 시뮬레이션: scripts/run_mock_rtsp.sh 가 송출하는 rtsp://127.0.0.1:8554/cam1 을 등록하세요.
+              개발 시뮬레이션: scripts/run_mock_rtsp.sh 가 송출하는 rtsp://127.0.0.1:8555/cam1 을 등록하세요.
             </span>
           </div>
         )}

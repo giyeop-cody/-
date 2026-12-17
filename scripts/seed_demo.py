@@ -36,7 +36,7 @@ from edge.pipeline import EdgePipeline  # noqa: E402
 from edge.preprocess import PreprocessOptions  # noqa: E402
 
 CAMERA_NAME = "작업장_01_데모"
-RTSP_URL = "rtsp://127.0.0.1:8554/cam1"
+RTSP_URL = "rtsp://127.0.0.1:8555/cam1"
 POLL_INTERVAL_SEC = 10
 HISTORY_DAYS = 7
 MEMOS = ["작업자에게 이동 요청", "구역 내 재적재 완료", "관리자 확인 완료", "일시 적치물, 당일 조치"]

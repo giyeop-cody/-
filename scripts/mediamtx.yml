@@ -1,12 +1,20 @@
 # 모의 RTSP 서버(MediaMTX) 최소 설정 — 개발 시뮬레이션용
-# 로컬에서만 RTSP(8554)를 열고 나머지 프로토콜·관리 API는 끈다.
+#
+# - RTSP(엣지 수집용)는 로컬 8555 에서만 연다: rtsp://127.0.0.1:8555/cam1
+# - HLS(브라우저 미리보기용)는 로컬 8888 에서 열고, 8554 는 scripts/hls_preview.py 가 맡는다
+#   (RTSP는 HTTP가 아니므로 같은 포트에서 브라우저 미리보기를 할 수 없다)
 logLevel: info
-rtspAddress: 127.0.0.1:8554
+
+rtspAddress: 127.0.0.1:8555
 rtpAddress: 127.0.0.1:8000
 rtcpAddress: 127.0.0.1:8001
 
+hls: true
+hlsAddress: 127.0.0.1:8888
+hlsVariant: mpegts
+hlsAlwaysRemux: true
+
 rtmp: false
-hls: false
 webrtc: false
 srt: false
 moq: false
