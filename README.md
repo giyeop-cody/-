@@ -71,7 +71,7 @@ foot_point = ((x1 + x2) / 2, y2)
 
 두 모드 모두 같은 `EdgePipeline`·`RtspPoller`·`EdgeBuffer`를 공유합니다.
 
-기능별 명세와 네트워크·성능 개선 제안은 [docs/FEATURES_AND_ARCHITECTURE.md](docs/FEATURES_AND_ARCHITECTURE.md)를 참고하세요.
+기능별 명세와 네트워크·성능 개선 제안은 [docs/FEATURES_AND_ARCHITECTURE.md](docs/FEATURES_AND_ARCHITECTURE.md), 로컬 LLM Text-to-SQL과 빠른 검색 설계는 [docs/TEXT_TO_SQL_AND_SEARCH.md](docs/TEXT_TO_SQL_AND_SEARCH.md)를 참고하세요.
 
 ---
 
@@ -100,7 +100,7 @@ safety-zone-inspector/
 ├── tests/                    # pytest (판정 엔진 TDD + API 통합 + 엣지 모듈 + 운영 스크립트)
 ├── scripts/                  # 자산 전처리, 합성 데이터, 모의 RTSP, 시드, 평가, 운영(백업·보관·상태 점검·릴리스)
 ├── deploy/                   # systemd 유닛, Docker 초안
-├── docs/                     # 기능 명세·아키텍처, 배포 계획서, 스크린샷
+├── docs/                     # 기능 명세·아키텍처, Text-to-SQL 설계, 배포 계획서, 스크린샷
 ├── data/                     # 데이터셋 (raw / synthetic / eval_real) 및 데모 자산
 ├── assets/fonts/             # 오버레이 한글 폰트 (Noto Sans KR)
 ├── models/                   # YOLO 가중치 (Git 제외)

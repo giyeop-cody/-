@@ -30,7 +30,7 @@
 | F-12 | 수량 상한 | 구역 내 물체 수가 설정한 한도를 넘는지 판정 | 탐지 결과의 구역별 카운트, `max_count` 규칙 | ⬜ 현재 구역별 허용 수량 필드·API/UI 없음 |
 | F-13 | 반복 위반·체류 시간 | N회 연속 위반, 물체 체류 시간 기반 경보 | 카메라별 상태 머신, 객체 추적/IoU·ByteTrack | ⬜ MVP는 스냅샷 1회 판정, 객체 ID 추적 없음 |
 | F-14 | 테이프·바닥 이상 | 테이프 손상, 바닥 오염·누유 검출 | HSV/Canny/Hough, YOLO-seg 또는 semantic segmentation | ⬜ 2단계 |
-| F-15 | NLP 리포트·질의 | 점검 일보, 자연어 통계 질의, 조치 메모 분류 | 집계 API, LLM, 안전한 SQL allowlist | ⬜ MVP는 인터페이스/데이터 축적 전 단계 |
+| F-15 | NLP 리포트·질의 | 점검 일보, 자연어 통계 질의, 조치 메모 분류 | LLM 배치 미확정 (로컬 우선 제안), JSON 질의 계획, SQL allowlist | ⬜ 미구현; 상세 제안은 [Text-to-SQL 설계](TEXT_TO_SQL_AND_SEARCH.md) |
 | F-16 | 운영 보조 | 상태 점검, SQLite 백업, 이미지 보관 정리, 오프라인 번들 | Python, SQLite backup API, systemd timers | ✅ `healthcheck.py`, `backup_storage.py`, `prune_storage.py` |
 
 ### 2.1 3정 5S 적용 범위
